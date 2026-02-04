@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance - Participant Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assests/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-calendar-alt me-2"></i>College Events
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="navbar-text me-3">Welcome, Participant!</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="apiClient.removeToken(); window.location.href='../login.html'">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="sidebar">
+                    <div class="list-group">
+                        <a href="participant.html" class="list-group-item list-group-item-action"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
+                        <a href="participant-my-events.html" class="list-group-item list-group-item-action"><i class="fas fa-calendar me-2"></i>My Events</a>
+                        <a href="participant-certificates.html" class="list-group-item list-group-item-action"><i class="fas fa-certificate me-2"></i>My Certificates</a>
+                        <a href="participant-attendance.html" class="list-group-item list-group-item-action active"><i class="fas fa-clipboard-list me-2"></i>My Attendance</a>
+                        <a href="participant-profile.html" class="list-group-item list-group-item-action"><i class="fas fa-user me-2"></i>Profile</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>My Attendance History</h2>
+                    <button class="btn btn-outline-primary" onclick="refreshAttendance()">
+                        <i class="fas fa-refresh me-1"></i>Refresh
+                    </button>
+                </div>
+
+                <!-- Attendance Statistics -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-calendar-check fa-2x text-success mb-2"></i>
+                                <h6>Total Events</h6>
+                                <h4 id="totalEvents" class="text-success">0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-user-check fa-2x text-primary mb-2"></i>
+                                <h6>Present</h6>
+                                <h4 id="presentCount" class="text-primary">0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-user-times fa-2x text-danger mb-2"></i>
+                                <h6>Absent</h6>
+                                <h4 id="absentCount" class="text-danger">0</h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-percentage fa-2x text-info mb-2"></i>
+                                <h6>Attendance Rate</h6>
+                                <h4 id="attendanceRate" class="text-info">0%</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Chart -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5><i class="fas fa-chart-line me-2"></i>Attendance Trends</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="attendanceChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <select class="form-select" id="statusFilter">
+                                    <option value="">All Status</option>
+                                    <option value="present">Present</option>
+                                    <option value="absent">Absent</option>
+                                    <option value="late">Late</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select" id="categoryFilter">
+                                    <option value="">All Categories</option>
+                                    <option value="Cultural">Cultural</option>
+                                    <option value="Technical">Technical</option>
+                                    <option value="Sports">Sports</option>
+                                    <option value="Academic">Academic</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="month" class="form-control" id="monthFilter" placeholder="Select Month">
+                            </div>
+                            <div class="col-md-3">
+                                <button class="btn btn-outline-primary" onclick="applyFilters()">
+                                    <i class="fas fa-filter me-1"></i>Apply Filters
+                                </button>
+                                <button class="btn btn-outline-secondary ms-2" onclick="clearFilters()">
+                                    <i class="fas fa-times me-1"></i>Clear
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Table -->
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-clipboard-list me-2"></i>Attendance Records</h5>
+                        <button class="btn btn-sm btn-outline-success" onclick="exportAttendance()">
+                            <i class="fas fa-file-excel me-1"></i>Export to Excel
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Loading Spinner -->
+                        <div id="loadingSpinner" class="text-center py-5" style="display: none;">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading attendance records...</p>
+                        </div>
+
+                        <!-- Attendance Table -->
+                        <div class="table-responsive" id="attendanceTable">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Event</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th>Check-in Time</th>
+                                        <th>Check-out Time</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody">
+                                    <!-- Dynamic content will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- No Attendance Message -->
+                        <div id="noAttendanceMessage" class="text-center py-5" style="display: none;">
+                            <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No Attendance Records Found</h5>
+                            <p class="text-muted">You don't have any attendance records yet.</p>
+                            <a href="participant-my-events.html" class="btn btn-primary">
+                                <i class="fas fa-calendar me-1"></i>View My Events
+                            </a>
+                        </div>
+
+                        <!-- Pagination -->
+                        <nav aria-label="Attendance pagination">
+                            <ul class="pagination justify-content-center" id="pagination">
+                                <!-- Pagination will be generated dynamically -->
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../assests/js/api.js"></script>
+    <script src="../assests/js/attendance.js"></script>
+</body>
+</html>

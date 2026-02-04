@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Integration Test</title>
+</head>
+<body>
+    <h1>Testing Backend-Frontend Integration</h1>
+    <div id="results"></div>
+    
+    <script>
+        async function testIntegration() {
+            const results = document.getElementById('results');
+            
+            try {
+                // Test login
+                const loginResponse = await fetch('http://127.0.0.1:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: 'admin', password: 'Admin123!' })
+                });
+                
+                const loginData = await loginResponse.json();
+                results.innerHTML += '<p>✅ Login successful</p>';
+                
+                const token = loginData.token;
+                
+                // Test events API
+                const eventsResponse = await fetch('http://127.0.0.1:5000/api/events/?format=json', {
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const eventsData = await eventsResponse.json();
+                results.innerHTML += `<p>✅ Events API: ${eventsData.events.length} events found</p>`;
+                
+                // Test users API
+                const usersResponse = await fetch('http://127.0.0.1:5000/api/users/', {
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const usersData = await usersResponse.json();
+                results.innerHTML += `<p>✅ Users API: ${usersData.users.length} users found</p>`;
+                
+                // Test analytics API
+                const analyticsResponse = await fetch('http://127.0.0.1:5000/api/analytics/dashboard', {
+                    headers: { 
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const analyticsData = await analyticsResponse.json();
+                results.innerHTML += `<p>✅ Analytics API: ${analyticsData.key_metrics.total_events} total events</p>`;
+                
+                results.innerHTML += '<p><strong>🎉 All API endpoints working correctly!</strong></p>';
+                
+            } catch (error) {
+                results.innerHTML += `<p>❌ Error: ${error.message}</p>`;
+            }
+        }
+        
+        testIntegration();
+    </script>
+</body>
+</html>

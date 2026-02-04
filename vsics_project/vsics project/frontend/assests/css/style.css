@@ -1,0 +1,112 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.card {
+    transition: transform 0.3s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.btn {
+    border-radius: 20px;
+    padding: 10px 20px;
+}
+
+.dashboard-card {
+    border-left: 4px solid #0d6efd;
+}
+
+.dashboard-stats {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.event-card {
+    margin-bottom: 20px;
+}
+
+.event-category {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.category-cultural {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.category-sports {
+    background-color: #198754;
+    color: #fff;
+}
+
+.category-technical {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+/* Media Gallery Styles */
+.media-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.media-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.media-thumbnail {
+    height: 200px;
+    object-fit: cover;
+}
+
+.video-thumbnail {
+    height: 300px;
+    object-fit: cover;
+}
+
+.media-actions {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.media-card:hover .media-actions {
+    opacity: 1;
+}
+
+.lightbox-image {
+    max-height: 80vh;
+    max-width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .media-thumbnail {
+        height: 150px;
+    }
+    
+    .video-thumbnail {
+        height: 200px;
+    }
+}

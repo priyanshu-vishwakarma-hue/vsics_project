@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements - College Event Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #6f42c1;
+            --accent: #36b9cc;
+            --light: #f8f9fc;
+            --dark: #2e3a59;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: var(--dark);
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
+            background: linear-gradient(120deg, var(--primary), var(--secondary)) !important;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            margin: 0 2px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+        
+        .page-header {
+            padding: 3rem 0;
+            background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-body {
+            padding: 2rem;
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+        
+        .card-text {
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            padding: 0.5rem 1.5rem;
+        }
+        
+        .btn-outline-primary:hover {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(78, 115, 223, 0.4);
+        }
+        
+        .dropdown-menu {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+        
+        .dropdown-item {
+            padding: 0.5rem 1.5rem;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: rgba(78, 115, 223, 0.1);
+        }
+        
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .alert {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .announcement-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .announcement-author {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        footer {
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+            margin-top: 4rem !important;
+            background: linear-gradient(120deg, var(--dark), #1a233a) !important;
+        }
+        
+        /* Decorative elements */
+        .circle-1 {
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(78, 115, 223, 0.1), rgba(111, 66, 193, 0.1));
+            z-index: -1;
+        }
+        
+        .circle-2 {
+            position: absolute;
+            bottom: 15%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(54, 185, 204, 0.1), rgba(78, 115, 223, 0.1));
+            z-index: -1;
+        }
+        
+        /* Animation for cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Filter section styling */
+        .filter-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="circle-1"></div>
+    <div class="circle-2"></div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-calendar-alt me-2"></i>College Events
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html"><i class="fas fa-calendar-day me-1"></i> Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="announcements.html"><i class="fas fa-bullhorn me-1"></i> Announcements</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html"><i class="fas fa-user-plus me-1"></i> Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="media.html"><i class="fas fa-photo-video me-1"></i> Media</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="page-header text-center">
+            <h1>Announcements</h1>
+            <p class="lead">Stay updated with the latest news and announcements</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="filter-section">
+                    <h5 class="filter-title"><i class="fas fa-filter me-2"></i>Filter Announcements</h5>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-calendar me-2"></i>Filter by Event
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="announcements.html"><i class="fas fa-list me-2"></i>All Announcements</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="announcements.html?event=1"><i class="fas fa-music me-2"></i>Cultural Fest</a></li>
+                            <li><a class="dropdown-item" href="announcements.html?event=2"><i class="fas fa-laptop-code me-2"></i>Tech Symposium</a></li>
+                            <li><a class="dropdown-item" href="announcements.html?event=3"><i class="fas fa-running me-2"></i>Sports Tournament</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="announcementsContainer">
+                    <!-- Announcements will be loaded here by JavaScript -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-3">Loading announcements...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2023 College Event Management System. All rights reserved.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assests/js/api.js"></script>
+    <script src="assests/js/navigation.js"></script>
+    <script>
+        // Mock API client for demonstration purposes
+        const apiClient = {
+            getAnnouncements: async function(filters) {
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Mock data
+                const mockAnnouncements = [
+                    {
+                        id: 1,
+                        title: "Cultural Fest Registration Extended",
+                        content: "Due to popular demand, we've extended the registration deadline for the Cultural Fest until Friday. Don't miss this opportunity to showcase your talents!",
+                        author_name: "Event Coordinator",
+                        created_at: "2023-10-15T10:30:00Z",
+                        event_title: "Cultural Fest"
+                    },
+                    {
+                        id: 2,
+                        title: "Tech Symposium Schedule Update",
+                        content: "The schedule for the Tech Symposium has been updated. Please check the events page for the latest timings and room assignments.",
+                        author_name: "Tech Club President",
+                        created_at: "2023-10-14T14:45:00Z",
+                        event_title: "Tech Symposium"
+                    },
+                    {
+                        id: 3,
+                        title: "Sports Tournament Finals This Weekend",
+                        content: "The finals of the inter-college sports tournament will be held this Saturday at the main stadium. Come support our teams!",
+                        author_name: "Sports Director",
+                        created_at: "2023-10-13T09:15:00Z",
+                        event_title: "Sports Tournament"
+                    },
+                    {
+                        id: 4,
+                        title: "New Feature: Digital Certificates",
+                        content: "We're excited to announce that all participants will now receive digital certificates that can be downloaded directly from your dashboard.",
+                        author_name: "System Administrator",
+                        created_at: "2023-10-12T16:20:00Z",
+                        event_title: null
+                    }
+                ];
+                
+                // Apply filters
+                let filtered = mockAnnouncements;
+                if (filters.event_id) {
+                    const eventTitles = {
+                        '1': 'Cultural Fest',
+                        '2': 'Tech Symposium',
+                        '3': 'Sports Tournament'
+                    };
+                    filtered = filtered.filter(a => a.event_title === eventTitles[filters.event_id]);
+                }
+                
+                return { announcements: filtered };
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnnouncements();
+        });
+
+        async function loadAnnouncements() {
+            try {
+                // Get event filter from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const eventId = urlParams.get('event');
+                
+                // Build filters
+                const filters = { is_public: true, status: 'published' };
+                if (eventId) {
+                    filters.event_id = eventId;
+                }
+                
+                // Fetch announcements from API
+                const data = await apiClient.getAnnouncements(filters);
+                displayAnnouncements(data.announcements);
+            } catch (error) {
+                console.error('Failed to load announcements:', error);
+                document.getElementById('announcementsContainer').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        Failed to load announcements. Please try again later.
+                    </div>
+                `;
+            }
+        }
+
+        function displayAnnouncements(announcements) {
+            const container = document.getElementById('announcementsContainer');
+            
+            if (announcements.length === 0) {
+                container.innerHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        No announcements found.
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            announcements.forEach(announcement => {
+                const createdDate = new Date(announcement.created_at);
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                const formattedDate = createdDate.toLocaleDateString('en-US', options);
+                
+                html += `
+                    <div class="card announcement-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <h5 class="card-title">${announcement.title}</h5>
+                                ${announcement.event_title ? `
+                                    <span class="badge bg-info">${announcement.event_title}</span>
+                                ` : ''}
+                            </div>
+                            <p class="card-text">${announcement.content}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <small class="announcement-date">
+                                    <i class="far fa-calendar me-1"></i>${formattedDate}
+                                </small>
+                                <small class="announcement-author">
+                                    <i class="fas fa-user me-1"></i>${announcement.author_name}
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

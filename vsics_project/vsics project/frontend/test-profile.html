@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Profile Page</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Profile Page Test</h1>
+    
+    <div class="test-section">
+        <h3>Authentication Test</h3>
+        <button onclick="testLogin()">Test Login</button>
+        <button onclick="testProfile()">Test Get Profile</button>
+        <button onclick="testStats()">Test Profile Stats</button>
+        <div id="authResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Profile Update Test</h3>
+        <button onclick="testProfileUpdate()">Test Profile Update</button>
+        <div id="updateResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Navigation Test</h3>
+        <button onclick="goToProfile()">Go to Profile Page</button>
+        <button onclick="goToDashboard()">Go to Dashboard</button>
+    </div>
+
+    <script src="assests/js/api.js"></script>
+    <script>
+        async function testLogin() {
+            const results = document.getElementById('authResults');
+            results.innerHTML = 'Testing login...';
+            
+            try {
+                const response = await apiClient.login('participant', 'Parti123!');
+                results.innerHTML = `<div class="success">✅ Login successful! Token: ${response.token.substring(0, 20)}...</div>`;
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Login failed: ${error.message}</div>`;
+            }
+        }
+
+        async function testProfile() {
+            const results = document.getElementById('authResults');
+            results.innerHTML = 'Testing get profile...';
+            
+            try {
+                const response = await apiClient.getProfile();
+                results.innerHTML = `<div class="success">✅ Profile loaded: ${response.user.first_name} ${response.user.last_name}</div>`;
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Profile failed: ${error.message}</div>`;
+            }
+        }
+
+        async function testStats() {
+            const results = document.getElementById('authResults');
+            results.innerHTML = 'Testing profile stats...';
+            
+            try {
+                const response = await apiClient.request('/auth/profile/stats');
+                results.innerHTML = `<div class="success">✅ Stats loaded: Events: ${response.total_events}, Certificates: ${response.total_certificates}, Attendance: ${response.attendance_rate}%</div>`;
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Stats failed: ${error.message}</div>`;
+            }
+        }
+
+        async function testProfileUpdate() {
+            const results = document.getElementById('updateResults');
+            results.innerHTML = 'Testing profile update...';
+            
+            try {
+                const updateData = {
+                    first_name: 'John',
+                    last_name: 'Doe',
+                    phone: '+1 (555) 999-8888',
+                    bio: 'Test bio from frontend',
+                    skills: ['HTML', 'CSS', 'JavaScript'],
+                    interests: ['Web Development', 'Testing']
+                };
+                
+                const response = await apiClient.request('/auth/profile', {
+                    method: 'PUT',
+                    body: JSON.stringify(updateData)
+                });
+                
+                results.innerHTML = `<div class="success">✅ Profile updated successfully!</div>`;
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Update failed: ${error.message}</div>`;
+            }
+        }
+
+        function goToProfile() {
+            window.location.href = 'dashboards/participant-profile.html';
+        }
+
+        function goToDashboard() {
+            window.location.href = 'dashboards/participant.html';
+        }
+
+        // Auto-test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded');
+            console.log('API Base URL:', apiClient.constructor.prototype.constructor.name);
+        });
+    </script>
+</body>
+</html>

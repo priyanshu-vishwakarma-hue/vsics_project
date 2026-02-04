@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events - College Event Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #6f42c1;
+            --accent: #36b9cc;
+            --light: #f8f9fc;
+            --dark: #2e3a59;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: var(--dark);
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
+            background: linear-gradient(120deg, var(--primary), var(--secondary)) !important;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            margin: 0 2px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+        
+        .page-header {
+            padding: 3rem 0;
+            background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .card-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border: none;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 4px 8px rgba(78, 115, 223, 0.3);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(78, 115, 223, 0.4);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s;
+            padding: 0.5rem 1.5rem;
+        }
+        
+        .btn-outline-primary:hover {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(78, 115, 223, 0.4);
+        }
+        
+        .dropdown-menu {
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+        
+        .dropdown-item {
+            padding: 0.5rem 1.5rem;
+            transition: all 0.2s;
+        }
+        
+        .dropdown-item:hover {
+            background-color: rgba(78, 115, 223, 0.1);
+        }
+        
+        .event-category {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+        }
+        
+        .category-cultural {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+        }
+        
+        .category-sports {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+        }
+        
+        .category-technical {
+            background: linear-gradient(45deg, #a18cd1, #fbc2eb);
+        }
+        
+        .event-details {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .event-details i {
+            width: 20px;
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            margin: 0.8rem 0;
+        }
+        
+        .participants-count {
+            font-size: 0.85rem;
+            color: #6c757d;
+            text-align: center;
+        }
+        
+        footer {
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+            margin-top: 4rem !important;
+            background: linear-gradient(120deg, var(--dark), #1a233a) !important;
+        }
+        
+        /* Decorative elements */
+        .circle-1 {
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(78, 115, 223, 0.1), rgba(111, 66, 193, 0.1));
+            z-index: -1;
+        }
+        
+        .circle-2 {
+            position: absolute;
+            bottom: 15%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(54, 185, 204, 0.1), rgba(78, 115, 223, 0.1));
+            z-index: -1;
+        }
+        
+        /* Animation for cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .event-card {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Filter section styling */
+        .filter-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="circle-1"></div>
+    <div class="circle-2"></div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-calendar-alt me-2"></i>College Events
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="events.html"><i class="fas fa-calendar-day me-1"></i> Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="announcements.html"><i class="fas fa-bullhorn me-1"></i> Announcements</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html"><i class="fas fa-info-circle me-1"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html"><i class="fas fa-user-plus me-1"></i> Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="media.html"><i class="fas fa-photo-video me-1"></i> Media</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="page-header text-center">
+            <h1>College Events</h1>
+            <p class="lead">Discover and participate in exciting college events</p>
+        </div>
+        
+        <div class="filter-section">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="filter-title mb-0"><i class="fas fa-filter me-2"></i>Filter Events</h5>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-outline-primary dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-tag me-2"></i>Filter by Category
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="events.html"><i class="fas fa-list me-2"></i>All Categories</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="events.html?category=Cultural"><i class="fas fa-music me-2"></i>Cultural</a></li>
+                            <li><a class="dropdown-item" href="events.html?category=Sports"><i class="fas fa-running me-2"></i>Sports</a></li>
+                            <li><a class="dropdown-item" href="events.html?category=Technical"><i class="fas fa-laptop-code me-2"></i>Technical</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="eventsContainer">
+            <!-- Events will be loaded here by JavaScript -->
+            <div class="col-12 text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-3">Loading events...</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2023 College Event Management System. All rights reserved.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assests/js/api.js"></script>
+    <script src="assests/js/navigation.js"></script>
+    <script>
+        // Mock API client for demonstration purposes
+        const apiClient = {
+            getEvents: async function(filters) {
+                // Simulate API delay
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                
+                // Mock data
+                const mockEvents = [
+                    {
+                        id: 1,
+                        title: "Annual Cultural Fest",
+                        description: "Join us for our annual cultural festival featuring music, dance, drama, and art performances from various cultures.",
+                        category: "Cultural",
+                        start_date: "2023-11-15T09:00:00Z",
+                        end_date: "2023-11-15T18:00:00Z",
+                        venue: "Main Auditorium",
+                        participant_count: 120,
+                        max_participants: 200
+                    },
+                    {
+                        id: 2,
+                        title: "Tech Symposium 2023",
+                        description: "A gathering of tech enthusiasts with workshops on AI, blockchain, and web development. Great opportunities for networking.",
+                        category: "Technical",
+                        start_date: "2023-11-20T10:00:00Z",
+                        end_date: "2023-11-21T17:00:00Z",
+                        venue: "Tech Building Hall",
+                        participant_count: 85,
+                        max_participants: 100
+                    },
+                    {
+                        id: 3,
+                        title: "Inter-College Sports Tournament",
+                        description: "Annual sports competition featuring basketball, volleyball, and cricket tournaments. Show your school spirit!",
+                        category: "Sports",
+                        start_date: "2023-11-25T08:00:00Z",
+                        end_date: "2023-11-26T18:00:00Z",
+                        venue: "College Stadium",
+                        participant_count: 150,
+                        max_participants: 200
+                    },
+                    {
+                        id: 4,
+                        title: "Music Concert: Rock Night",
+                        description: "An electrifying night of rock music performed by talented student bands. Open to all music lovers.",
+                        category: "Cultural",
+                        start_date: "2023-12-01T19:00:00Z",
+                        end_date: "2023-12-01T23:00:00Z",
+                        venue: "Open Air Theater",
+                        participant_count: 180,
+                        max_participants: 250
+                    },
+                    {
+                        id: 5,
+                        title: "Web Development Workshop",
+                        description: "Hands-on workshop covering modern web development technologies including HTML5, CSS3, JavaScript, and React.",
+                        category: "Technical",
+                        start_date: "2023-12-05T13:00:00Z",
+                        end_date: "2023-12-05T17:00:00Z",
+                        venue: "Computer Lab 3",
+                        participant_count: 25,
+                        max_participants: 30
+                    },
+                    {
+                        id: 6,
+                        title: "Basketball Championship Finals",
+                        description: "Witness the thrilling finale of the inter-department basketball championship. Support your department team!",
+                        category: "Sports",
+                        start_date: "2023-12-10T15:00:00Z",
+                        end_date: "2023-12-10T17:00:00Z",
+                        venue: "Basketball Court",
+                        participant_count: 40,
+                        max_participants: 300
+                    }
+                ];
+                
+                // Apply filters
+                let filtered = mockEvents;
+                if (filters.category) {
+                    filtered = filtered.filter(event => event.category === filters.category);
+                }
+                
+                return { events: filtered };
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadEvents();
+        });
+
+        async function loadEvents() {
+            try {
+                // Get category from URL
+                const urlParams = new URLSearchParams(window.location.search);
+                const category = urlParams.get('category');
+                
+                // Build filters
+                const filters = { status: 'approved' };
+                if (category) {
+                    filters.category = category;
+                }
+                
+                // Fetch events from API
+                const data = await apiClient.getEvents(filters);
+                displayEvents(data.events);
+            } catch (error) {
+                console.error('Failed to load events:', error);
+                document.getElementById('eventsContainer').innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            Failed to load events. Please try again later.
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function displayEvents(events) {
+            const container = document.getElementById('eventsContainer');
+            
+            if (events.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            No events found.
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            
+            events.forEach(event => {
+                const startDate = new Date(event.start_date);
+                const endDate = new Date(event.end_date);
+                const participationPercentage = (event.participant_count / event.max_participants) * 100;
+                
+                html += `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card event-card h-100">
+                            <span class="event-category category-${event.category.toLowerCase()}">${event.category}</span>
+                            <div class="card-body">
+                                <h5 class="card-title">${event.title}</h5>
+                                <p class="card-text">${event.description.substring(0, 100)}...</p>
+                                
+                                <div class="event-details">
+                                    <div><i class="fas fa-calendar-alt"></i> ${startDate.toLocaleDateString()}</div>
+                                    <div><i class="fas fa-clock"></i> ${startDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})} - ${endDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                                    <div><i class="fas fa-map-marker-alt"></i> ${event.venue}</div>
+                                </div>
+                                
+                                <div class="participants-count">
+                                    ${event.participant_count} / ${event.max_participants} Participants
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" role="progressbar" style="width: ${participationPercentage}%"></div>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent border-0 pt-0">
+                                <a href="event_detail.html?id=${event.id}" class="btn btn-primary btn-sm w-100">
+                                    <i class="fas fa-info-circle me-1"></i>View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

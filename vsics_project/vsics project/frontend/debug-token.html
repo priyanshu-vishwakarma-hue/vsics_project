@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Token Debug</title>
+</head>
+<body>
+    <h1>Token Debug Page</h1>
+    <button onclick="checkToken()">Check Token</button>
+    <button onclick="clearToken()">Clear Token</button>
+    <button onclick="setTestToken()">Set Test Token</button>
+    <pre id="output"></pre>
+
+    <script>
+        function checkToken() {
+            const token = localStorage.getItem('auth_token');
+            const output = document.getElementById('output');
+            output.textContent = JSON.stringify({
+                'localStorage.auth_token': token ? token.substring(0, 50) + '...' : 'NOT FOUND',
+                'localStorage.length': localStorage.length,
+                'all localStorage keys': Object.keys(localStorage)
+            }, null, 2);
+        }
+
+        function clearToken() {
+            localStorage.removeItem('auth_token');
+            alert('Token cleared!');
+            checkToken();
+        }
+
+        function setTestToken() {
+            localStorage.setItem('auth_token', 'test-token-12345');
+            alert('Test token set!');
+            checkToken();
+        }
+
+        // Auto-check on load
+        window.addEventListener('load', checkToken);
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Integration</title>
+</head>
+<body>
+    <h1>Testing Event Management Integration</h1>
+    <div id="status">Loading...</div>
+    <div id="results"></div>
+
+    <script src="assests/js/api.js"></script>
+    <script>
+        async function testIntegration() {
+            const statusDiv = document.getElementById('status');
+            const resultsDiv = document.getElementById('results');
+            
+            try {
+                statusDiv.innerHTML = 'Logging in...';
+                await apiClient.login('admin', 'Admin123!');
+                statusDiv.innerHTML = 'Login successful! Loading events...';
+                
+                const response = await apiClient.getEvents({ format: 'json' });
+                statusDiv.innerHTML = 'Events loaded successfully!';
+                
+                resultsDiv.innerHTML = `
+                    <h3>Events Found: ${response.events?.length || 0}</h3>
+                    <ul>
+                        ${(response.events || []).map(event => `
+                            <li>
+                                <strong>${event.title}</strong> - ${event.category} - ${event.status}
+                                <br>
+                                <small>${event.description}</small>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <h3>Pagination:</h3>
+                    <p>Page: ${response.pagination?.page || 1} of ${response.pagination?.pages || 1}</p>
+                    <p>Total: ${response.pagination?.total || 0}</p>
+                `;
+                
+            } catch (error) {
+                statusDiv.innerHTML = `Error: ${error.message}`;
+                console.error('Integration test failed:', error);
+            }
+        }
+        
+        testIntegration();
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Logout Functionality</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .status { margin: 10px 0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Logout Functionality Test</h1>
+    
+    <div class="test-section">
+        <h3>Current Authentication Status</h3>
+        <div id="authStatus"></div>
+        <button onclick="checkAuthStatus()">Check Status</button>
+        <button onclick="testLogin()">Login as Participant</button>
+    </div>
+
+    <div class="test-section">
+        <h3>Logout Tests</h3>
+        <button onclick="testApiClientLogout()">Test apiClient.logout()</button>
+        <button onclick="testNavigationManagerLogout()">Test navigationManager.logout()</button>
+        <button onclick="testManualLogout()">Test Manual Logout</button>
+        <div id="logoutResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>Dashboard Navigation</h3>
+        <button onclick="goToParticipantDashboard()">Go to Participant Dashboard</button>
+        <button onclick="goToParticipantProfile()">Go to Participant Profile</button>
+    </div>
+
+    <script src="assests/js/api.js"></script>
+    <script src="assests/js/navigation.js"></script>
+    <script>
+        function checkAuthStatus() {
+            const status = document.getElementById('authStatus');
+            const token = localStorage.getItem('auth_token');
+            const navData = sessionStorage.getItem('nav_user_data');
+            
+            let html = '<div class="status">';
+            html += `<strong>Token:</strong> ${token ? 'Present (' + token.substring(0, 20) + '...)' : 'None'}<br>`;
+            html += `<strong>Navigation Data:</strong> ${navData ? 'Present' : 'None'}<br>`;
+            html += `<strong>API Client Token:</strong> ${apiClient.token ? 'Present' : 'None'}<br>`;
+            html += `<strong>Navigation Manager:</strong> ${typeof navigationManager !== 'undefined' ? 'Available' : 'Not Available'}`;
+            html += '</div>';
+            
+            status.innerHTML = html;
+        }
+
+        async function testLogin() {
+            const results = document.getElementById('logoutResults');
+            results.innerHTML = 'Testing login...';
+            
+            try {
+                const response = await apiClient.login('participant', 'Parti123!');
+                results.innerHTML = `<div class="success">✅ Login successful!</div>`;
+                checkAuthStatus();
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Login failed: ${error.message}</div>`;
+            }
+        }
+
+        function testApiClientLogout() {
+            const results = document.getElementById('logoutResults');
+            results.innerHTML = 'Testing apiClient.logout()...';
+            
+            try {
+                if (typeof apiClient !== 'undefined' && apiClient.logout) {
+                    apiClient.logout();
+                } else {
+                    results.innerHTML = `<div class="error">❌ apiClient.logout() not available</div>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ apiClient.logout() failed: ${error.message}</div>`;
+            }
+        }
+
+        function testNavigationManagerLogout() {
+            const results = document.getElementById('logoutResults');
+            results.innerHTML = 'Testing navigationManager.logout()...';
+            
+            try {
+                if (typeof navigationManager !== 'undefined' && navigationManager.logout) {
+                    navigationManager.logout();
+                } else {
+                    results.innerHTML = `<div class="error">❌ navigationManager.logout() not available</div>`;
+                }
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ navigationManager.logout() failed: ${error.message}</div>`;
+            }
+        }
+
+        function testManualLogout() {
+            const results = document.getElementById('logoutResults');
+            results.innerHTML = 'Testing manual logout...';
+            
+            try {
+                // Manual logout
+                localStorage.removeItem('auth_token');
+                sessionStorage.removeItem('nav_user_data');
+                sessionStorage.removeItem('nav_from_dashboard');
+                sessionStorage.removeItem('nav_return_role');
+                
+                if (typeof apiClient !== 'undefined') {
+                    apiClient.token = '';
+                }
+                
+                results.innerHTML = `<div class="success">✅ Manual logout completed. Check status to verify.</div>`;
+                checkAuthStatus();
+            } catch (error) {
+                results.innerHTML = `<div class="error">❌ Manual logout failed: ${error.message}</div>`;
+            }
+        }
+
+        function goToParticipantDashboard() {
+            window.location.href = 'dashboards/participant.html';
+        }
+
+        function goToParticipantProfile() {
+            window.location.href = 'dashboards/participant-profile.html';
+        }
+
+        // Auto-check status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(checkAuthStatus, 500);
+        });
+    </script>
+</body>
+</html>

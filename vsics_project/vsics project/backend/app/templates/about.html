@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - College Event Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #6f42c1;
+            --accent: #36b9cc;
+            --light: #f8f9fc;
+            --dark: #2e3a59;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: var(--dark);
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
+            background: linear-gradient(120deg, var(--primary), var(--secondary)) !important;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            margin: 0 2px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+        }
+        
+        .page-header {
+            padding: 3rem 0;
+            background: linear-gradient(to right, rgba(255,255,255,0.9), rgba(255,255,255,0.7)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-body {
+            padding: 2rem;
+        }
+        
+        .card-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-title i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .card-text {
+            color: #666;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        
+        .category-cultural {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            color: white;
+        }
+        
+        .category-sports {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+        }
+        
+        .category-technical {
+            background: linear-gradient(45deg, #a18cd1, #fbc2eb);
+            color: white;
+        }
+        
+        .team-member {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        
+        .team-member:hover {
+            background-color: rgba(78, 115, 223, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .team-member h5 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-top: 1rem;
+        }
+        
+        .team-member p {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .team-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 2rem;
+        }
+        
+        footer {
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.08);
+            margin-top: 4rem !important;
+            background: linear-gradient(120deg, var(--dark), #1a233a) !important;
+        }
+        
+        /* Decorative elements */
+        .circle-1 {
+            position: absolute;
+            top: 10%;
+            right: 5%;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(78, 115, 223, 0.1), rgba(111, 66, 193, 0.1));
+            z-index: -1;
+        }
+        
+        .circle-2 {
+            position: absolute;
+            bottom: 15%;
+            left: 5%;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, rgba(54, 185, 204, 0.1), rgba(78, 115, 223, 0.1));
+            z-index: -1;
+        }
+        
+        /* Animation for cards */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .category-cultural, .category-sports, .category-technical {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="circle-1"></div>
+    <div class="circle-2"></div>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-calendar-alt me-2"></i>College Events
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="events.html"><i class="fas fa-calendar-day me-1"></i> Events</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="announcements.html"><i class="fas fa-bullhorn me-1"></i> Announcements</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html"><i class="fas fa-info-circle me-1"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt me-1"></i> Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html"><i class="fas fa-user-plus me-1"></i> Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="media.html"><i class="fas fa-photo-video me-1"></i> Media</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="page-header text-center">
+            <h1>About College Event Management System</h1>
+            <p class="lead">Learn about our mission, features, and the team behind our platform</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title"><i class="fas fa-bullseye"></i> Our Mission</h3>
+                        <p class="card-text">
+                            The College Event Management System is designed to streamline the process of organizing, 
+                            managing, and participating in college events. Our mission is to provide a comprehensive 
+                            platform that connects students, faculty, and staff in a seamless event experience.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title"><i class="fas fa-star"></i> Features</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-users fa-2x text-primary me-3"></i>
+                                    <h5>For Participants</h5>
+                                </div>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Browse and register for events</li>
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Track your participation history</li>
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Download certificates and rewards</li>
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Receive event reminders and updates</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i class="fas fa-tasks fa-2x text-secondary me-3"></i>
+                                    <h5>For Organizers</h5>
+                                </div>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Create and manage events</li>
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Track attendance and participation</li>
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Manage budgets and expenses</li>
+                                    <li class="list-group-item"><i class="fas fa-check-circle text-success me-2"></i> Generate reports and analytics</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title"><i class="fas fa-calendar"></i> Event Categories</h3>
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="category-cultural p-4 rounded">
+                                    <i class="fas fa-music fa-3x mb-3"></i>
+                                    <h5>Cultural</h5>
+                                    <p>Music, dance, drama, and art events</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="category-sports p-4 rounded">
+                                    <i class="fas fa-running fa-3x mb-3"></i>
+                                    <h5>Sports</h5>
+                                    <p>Athletic competitions and tournaments</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="category-technical p-4 rounded">
+                                    <i class="fas fa-laptop-code fa-3x mb-3"></i>
+                                    <h5>Technical</h5>
+                                    <p>Workshops, hackathons, and tech talks</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title"><i class="fas fa-users"></i> Our Team</h3>
+                        <div class="row">
+                            <div class="col-md-3 team-member">
+                                <div class="team-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h5>Saksham Singh</h5>
+                                <p>Lead Developer</p>
+                            </div>
+                            <div class="col-md-3 team-member">
+                                <div class="team-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h5>Payal Verma</h5>
+                                <p>UI/UX Designer</p>
+                            </div>
+                            <div class="col-md-3 team-member">
+                                <div class="team-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h5>Saumya Jaiswal</h5>
+                                <p>Project Manager</p>
+                            </div>
+                            <div class="col-md-3 team-member">
+                                <div class="team-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h5>Prince Rajput</h5>
+                                <p>Senior Developer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h3 class="card-title"><i class="fas fa-envelope"></i> Contact Us</h3>
+                        <p class="card-text">If you have any questions or need support, please contact our team:</p>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <i class="fas fa-envelope text-primary me-2"></i>
+                                <strong>Email:</strong> events-support@college.edu
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-phone text-primary me-2"></i>
+                                <strong>Phone:</strong> (123) 456-7890
+                            </li>
+                            <li class="list-group-item">
+                                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                                <strong>Office:</strong> Student Affairs Building, Room 205
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container text-center">
+            <p>&copy; 2023 College Event Management System. All rights reserved.</p>
+            <div class="mt-2">
+                <a href="#" class="text-white me-3"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

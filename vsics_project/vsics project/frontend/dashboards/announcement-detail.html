@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcement Details - Coordinator Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assests/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-calendar-alt me-2"></i>College Events
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="navbar-text me-3">Welcome, Coordinator!</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="apiClient.removeToken(); window.location.href='../login.html'">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Announcement Details</h2>
+                    <a href="coordinator.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 id="announcementTitle">Loading Announcement...</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="loadingSpinner" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading announcement details...</p>
+                        </div>
+
+                        <div id="announcementDetails" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h6>Content</h6>
+                                    <div id="announcementContent" class="mb-4">
+                                        <!-- Content will be loaded here -->
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <h6>Details</h6>
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td><strong>Priority:</strong></td>
+                                            <td id="announcementPriority">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Status:</strong></td>
+                                            <td id="announcementStatus">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Target Audience:</strong></td>
+                                            <td id="announcementAudience">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Created:</strong></td>
+                                            <td id="announcementCreated">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Author:</strong></td>
+                                            <td id="announcementAuthor">-</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <h6>Actions</h6>
+                                    <button class="btn btn-primary me-2" onclick="editAnnouncement()">
+                                        <i class="fas fa-edit me-1"></i>Edit Announcement
+                                    </button>
+                                    <button class="btn btn-info" onclick="viewAllAnnouncements()">
+                                        <i class="fas fa-list me-1"></i>View All Announcements
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="errorMessage" style="display: none;" class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                            <h5 class="text-danger">Error Loading Announcement</h5>
+                            <p class="text-muted">Failed to load announcement details. Please try again.</p>
+                            <button class="btn btn-primary" onclick="loadAnnouncementDetails()">
+                                <i class="fas fa-refresh me-1"></i>Retry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assests/js/api.js"></script>
+    <script>
+        let currentAnnouncementId = null;
+
+        async function loadAnnouncementDetails() {
+            try {
+                // Get announcement ID from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                currentAnnouncementId = urlParams.get('announcement_id');
+                
+                if (!currentAnnouncementId) {
+                    showError('No announcement ID provided');
+                    return;
+                }
+
+                showLoading();
+                
+                const announcement = await apiClient.getAnnouncement(currentAnnouncementId);
+                displayAnnouncementDetails(announcement);
+                
+            } catch (error) {
+                console.error('Error loading announcement details:', error);
+                showError('Failed to load announcement details');
+            }
+        }
+
+        function displayAnnouncementDetails(announcement) {
+            document.getElementById('announcementTitle').textContent = announcement.title;
+            document.getElementById('announcementContent').innerHTML = `<p class="lead">${escapeHtml(announcement.content)}</p>`;
+            document.getElementById('announcementPriority').innerHTML = `<span class="badge ${getPriorityBadgeClass(announcement.priority)}">${capitalizeFirst(announcement.priority)}</span>`;
+            document.getElementById('announcementStatus').innerHTML = `<span class="badge ${announcement.is_active ? 'bg-success' : 'bg-secondary'}">${announcement.is_active ? 'Published' : 'Draft'}</span>`;
+            document.getElementById('announcementAudience').textContent = capitalizeFirst(announcement.target_audience) || 'All';
+            document.getElementById('announcementCreated').textContent = formatDateTime(announcement.created_at);
+            document.getElementById('announcementAuthor').textContent = announcement.author_name || 'Unknown';
+
+            showAnnouncementDetails();
+        }
+
+        function showLoading() {
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('announcementDetails').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function showAnnouncementDetails() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('announcementDetails').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function showError(message) {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('announcementDetails').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'block';
+        }
+
+        function editAnnouncement() {
+            window.location.href = `coordinator-announcements.html?edit=${currentAnnouncementId}`;
+        }
+
+        function viewAllAnnouncements() {
+            window.location.href = 'coordinator-announcements.html';
+        }
+
+        // Utility functions
+        function formatDateTime(dateString) {
+            if (!dateString) return 'Not specified';
+            return new Date(dateString).toLocaleString();
+        }
+
+        function capitalizeFirst(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function getPriorityBadgeClass(priority) {
+            const classes = {
+                'urgent': 'bg-danger',
+                'high': 'bg-warning',
+                'medium': 'bg-info',
+                'low': 'bg-secondary'
+            };
+            return classes[priority] || 'bg-secondary';
+        }
+
+        // Load announcement details when page loads
+        document.addEventListener('DOMContentLoaded', loadAnnouncementDetails);
+    </script>
+</body>
+</html>

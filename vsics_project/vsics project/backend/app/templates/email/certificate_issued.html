@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Issued Notification - College Event Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4e73df;
+            --secondary: #6f42c1;
+            --accent: #36b9cc;
+            --light: #f8f9fc;
+            --dark: #2e3a59;
+            --success: #1cc88a;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 30px auto;
+            background-color: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .email-header {
+            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .email-header h1 {
+            font-weight: 700;
+            margin: 0;
+            font-size: 28px;
+        }
+        
+        .email-header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+        }
+        
+        .email-body {
+            padding: 30px;
+        }
+        
+        .greeting {
+            font-size: 18px;
+            margin-bottom: 25px;
+            color: var(--dark);
+        }
+        
+        .message {
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        
+        .certificate-details {
+            background-color: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid var(--success);
+        }
+        
+        .certificate-details h4 {
+            margin-top: 0;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .certificate-details ul {
+            padding-left: 20px;
+            margin-bottom: 0;
+        }
+        
+        .certificate-details li {
+            margin-bottom: 8px;
+        }
+        
+        .certificate-details li:last-child {
+            margin-bottom: 0;
+        }
+        
+        .download-button {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(to right, var(--success), #17a673);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(28, 200, 138, 0.3);
+            transition: all 0.3s;
+            margin: 15px 0;
+        }
+        
+        .download-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(28, 200, 138, 0.4);
+            background: linear-gradient(to right, #17a673, var(--success));
+        }
+        
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .support {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        
+        .email-footer {
+            background: linear-gradient(120deg, var(--dark), #1a233a);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+        }
+        
+        .social-links {
+            margin: 15px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            color: white;
+            margin: 0 10px;
+            font-size: 18px;
+        }
+        
+        .logo {
+            font-weight: 700;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        /* Decorative elements */
+        .circle-top {
+            height: 200px;
+            width: 200px;
+            background: linear-gradient(45deg, rgba(78, 115, 223, 0.1), rgba(111, 66, 193, 0.1));
+            border-radius: 50%;
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            z-index: -1;
+        }
+        
+        .circle-bottom {
+            height: 150px;
+            width: 150px;
+            background: linear-gradient(45deg, rgba(54, 185, 204, 0.1), rgba(78, 115, 223, 0.1));
+            border-radius: 50%;
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            z-index: -1;
+        }
+        
+        .container-wrapper {
+            position: relative;
+            padding: 20px;
+            overflow: hidden;
+        }
+        
+        @media (max-width: 650px) {
+            .email-container {
+                margin: 15px;
+                border-radius: 12px;
+            }
+            
+            .email-body {
+                padding: 20px;
+            }
+            
+            .download-button {
+                padding: 12px 25px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container-wrapper">
+        <div class="circle-top"></div>
+        <div class="circle-bottom"></div>
+        
+        <div class="email-container">
+            <div class="email-header">
+                <h1><i class="fas fa-calendar-alt me-2"></i>College Event Management System</h1>
+                <p>Certificate Issued</p>
+            </div>
+            
+            <div class="email-body">
+                <div class="greeting">
+                    Dear <span class="highlight">{{ participant.first_name }} {{ participant.last_name }}</span>,
+                </div>
+                
+                <div class="message">
+                    <p>A certificate has been issued to you for your participation in the event <span class="highlight">"{{ event.title }}"</span>.</p>
+                </div>
+                
+                <div class="certificate-details">
+                    <h4><i class="fas fa-certificate me-2"></i>Certificate Details:</h4>
+                    <ul>
+                        <li><strong>Event:</strong> {{ event.title }}</li>
+                        <li><strong>Type:</strong> {{ certificate.type }}</li>
+                        {% if certificate.position %}
+                        <li><strong>Position:</strong> {{ certificate.position }}</li>
+                        {% endif %}
+                        <li><strong>Issued on:</strong> {{ certificate.issued_at.strftime('%B %d, %Y') }}</li>
+                    </ul>
+                </div>
+                
+                <div class="message">
+                    <p>You can download your certificate from your participant dashboard or by clicking the button below:</p>
+                </div>
+                
+                <div style="text-align: center;">
+                    <a href="{{ download_url }}" class="download-button">
+                        <i class="fas fa-download me-2"></i>Download Certificate
+                    </a>
+                </div>
+                
+                <div class="support">
+                    <p>Need help? Contact our support team at <a href="mailto:support@college-events.edu">support@college-events.edu</a></p>
+                </div>
+            </div>
+            
+            <div class="email-footer">
+                <div class="logo">College Events</div>
+                <p>Managing campus events made simple and efficient</p>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+                
+                <p>&copy; 2023 College Event Management System. All rights reserved.</p>
+                <p><small>This is an automated message. Please do not reply to this email.</small></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

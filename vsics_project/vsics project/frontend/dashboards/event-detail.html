@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Details - Coordinator Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assests/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-calendar-alt me-2"></i>College Events
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="navbar-text me-3">Welcome, Coordinator!</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="apiClient.removeToken(); window.location.href='../login.html'">
+                            <i class="fas fa-sign-out-alt me-1"></i>Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Event Details</h2>
+                    <a href="coordinator.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 id="eventTitle">Loading Event Details...</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="loadingSpinner" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading event details...</p>
+                        </div>
+
+                        <div id="eventDetails" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Basic Information</h6>
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td><strong>Title:</strong></td>
+                                            <td id="detailTitle">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Category:</strong></td>
+                                            <td id="detailCategory">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Status:</strong></td>
+                                            <td id="detailStatus">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Start Date:</strong></td>
+                                            <td id="detailStartDate">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>End Date:</strong></td>
+                                            <td id="detailEndDate">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Venue:</strong></td>
+                                            <td id="detailVenue">-</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Participation</h6>
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <td><strong>Max Participants:</strong></td>
+                                            <td id="detailMaxParticipants">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Current Participants:</strong></td>
+                                            <td id="detailCurrentParticipants">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Registration Deadline:</strong></td>
+                                            <td id="detailRegDeadline">-</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <h6>Description</h6>
+                                    <p id="detailDescription" class="text-muted">-</p>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <h6>Actions</h6>
+                                    <button class="btn btn-primary me-2" onclick="editEvent()">
+                                        <i class="fas fa-edit me-1"></i>Edit Event
+                                    </button>
+                                    <button class="btn btn-info me-2" onclick="viewAttendance()">
+                                        <i class="fas fa-clipboard-list me-1"></i>View Attendance
+                                    </button>
+                                    <button class="btn btn-success" onclick="viewFinances()">
+                                        <i class="fas fa-money-bill me-1"></i>View Finances
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="errorMessage" style="display: none;" class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                            <h5 class="text-danger">Error Loading Event</h5>
+                            <p class="text-muted">Failed to load event details. Please try again.</p>
+                            <button class="btn btn-primary" onclick="loadEventDetails()">
+                                <i class="fas fa-refresh me-1"></i>Retry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assests/js/api.js"></script>
+    <script>
+        let currentEventId = null;
+
+        async function loadEventDetails() {
+            try {
+                // Get event ID from URL parameters
+                const urlParams = new URLSearchParams(window.location.search);
+                currentEventId = urlParams.get('event_id');
+                
+                if (!currentEventId) {
+                    showError('No event ID provided');
+                    return;
+                }
+
+                showLoading();
+                
+                const event = await apiClient.getEvent(currentEventId);
+                displayEventDetails(event);
+                
+            } catch (error) {
+                console.error('Error loading event details:', error);
+                showError('Failed to load event details');
+            }
+        }
+
+        function displayEventDetails(event) {
+            document.getElementById('eventTitle').textContent = event.title;
+            document.getElementById('detailTitle').textContent = event.title;
+            document.getElementById('detailCategory').innerHTML = `<span class="badge bg-info">${event.category}</span>`;
+            document.getElementById('detailStatus').innerHTML = `<span class="badge ${getStatusBadgeClass(event.status)}">${capitalizeFirst(event.status)}</span>`;
+            document.getElementById('detailStartDate').textContent = formatDateTime(event.start_date);
+            document.getElementById('detailEndDate').textContent = formatDateTime(event.end_date);
+            document.getElementById('detailVenue').textContent = event.venue || 'Not specified';
+            document.getElementById('detailMaxParticipants').textContent = event.max_participants || 'Unlimited';
+            document.getElementById('detailCurrentParticipants').textContent = event.participants_count || 0;
+            document.getElementById('detailRegDeadline').textContent = event.registration_deadline ? formatDateTime(event.registration_deadline) : 'Not specified';
+            document.getElementById('detailDescription').textContent = event.description || 'No description provided';
+
+            showEventDetails();
+        }
+
+        function showLoading() {
+            document.getElementById('loadingSpinner').style.display = 'block';
+            document.getElementById('eventDetails').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function showEventDetails() {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('eventDetails').style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        function showError(message) {
+            document.getElementById('loadingSpinner').style.display = 'none';
+            document.getElementById('eventDetails').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'block';
+        }
+
+        function editEvent() {
+            window.location.href = `coordinator-create-event.html?edit=${currentEventId}`;
+        }
+
+        function viewAttendance() {
+            window.location.href = `coordinator-attendance.html?event_id=${currentEventId}`;
+        }
+
+        function viewFinances() {
+            window.location.href = `coordinator-finances.html?event_id=${currentEventId}`;
+        }
+
+        // Utility functions
+        function formatDateTime(dateString) {
+            if (!dateString) return 'Not specified';
+            return new Date(dateString).toLocaleString();
+        }
+
+        function capitalizeFirst(str) {
+            if (!str) return '';
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        function getStatusBadgeClass(status) {
+            const classes = {
+                'pending': 'bg-warning',
+                'approved': 'bg-success',
+                'rejected': 'bg-danger',
+                'completed': 'bg-info',
+                'cancelled': 'bg-secondary'
+            };
+            return classes[status] || 'bg-secondary';
+        }
+
+        // Load event details when page loads
+        document.addEventListener('DOMContentLoaded', loadEventDetails);
+    </script>
+</body>
+</html>

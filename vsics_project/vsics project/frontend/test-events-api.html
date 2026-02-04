@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Events API</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { background: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Test Events API Integration</h1>
+    
+    <div>
+        <button onclick="testLogin()">1. Test Login</button>
+        <button onclick="testGetEvents()">2. Test Get Events</button>
+        <button onclick="testCreateEvent()">3. Test Create Event</button>
+    </div>
+    
+    <div id="results"></div>
+
+    <script src="assests/js/api.js"></script>
+    <script>
+        function log(message, isError = false) {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `result ${isError ? 'error' : 'success'}`;
+            div.innerHTML = `<strong>${new Date().toLocaleTimeString()}:</strong> ${message}`;
+            results.appendChild(div);
+            console.log(message);
+        }
+
+        async function testLogin() {
+            try {
+                log('Testing login...');
+                const response = await apiClient.login('admin', 'Admin123!');
+                log(`Login successful! Token: ${response.token.substring(0, 20)}...`);
+            } catch (error) {
+                log(`Login failed: ${error.message}`, true);
+            }
+        }
+
+        async function testGetEvents() {
+            try {
+                log('Testing get events...');
+                const response = await apiClient.getEvents({ format: 'json' });
+                log(`Got ${response.events?.length || 0} events. Total: ${response.pagination?.total || 0}`);
+                if (response.events?.length > 0) {
+                    log(`First event: ${response.events[0].title}`);
+                }
+            } catch (error) {
+                log(`Get events failed: ${error.message}`, true);
+            }
+        }
+
+        async function testCreateEvent() {
+            try {
+                log('Testing create event...');
+                const eventData = {
+                    title: 'Test Frontend Event',
+                    description: 'This is a test event created from the frontend',
+                    category: 'Technical',
+                    start_date: '2024-12-01T10:00:00',
+                    end_date: '2024-12-01T18:00:00',
+                    venue: 'Test Hall',
+                    max_participants: 50
+                };
+                const response = await apiClient.createEvent(eventData);
+                log(`Event created successfully! ID: ${response.event?.id}`);
+            } catch (error) {
+                log(`Create event failed: ${error.message}`, true);
+            }
+        }
+
+        // Auto-test on load
+        window.addEventListener('load', async () => {
+            log('Starting API tests...');
+            await testLogin();
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            await testGetEvents();
+        });
+    </script>
+</body>
+</html>
